@@ -325,7 +325,7 @@ export default function WardrobeScreen() {
               }}
             >
               <Text style={{ color: "white", fontWeight: "600", fontSize: 16 }}>
-                Generate New Look
+                ✨ Generate New Look
               </Text>
             </TouchableOpacity>
 
@@ -356,7 +356,7 @@ export default function WardrobeScreen() {
               }}
             >
               <Text style={{ color: "black", fontWeight: "600", fontSize: 16 }}>
-                Buy Full Outfit ({calculateTotal(currentOutfit)})
+                🛍️ Buy Full Outfit ({calculateTotal(currentOutfit)})
               </Text>
             </TouchableOpacity>
 
@@ -423,10 +423,19 @@ export default function WardrobeScreen() {
                     {/* Buy Button */}
                     <TouchableOpacity
                       onPress={() => {
-                        // Placeholder for future integration
-                        alert(
-                          `Forward user to buy ${selectedItem.name} (${selectedItem.price})`
-                        );
+                        const url = `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(
+                          `${selectedItem.brand} ${selectedItem.name}`
+                        )}`;
+
+                        if (Platform.OS === "web") {
+                          // Open in new browser tab
+                          window.open(url, "_blank");
+                        } else {
+                          // Open inside the app’s WebView
+                          router.push(
+                            `/webview?url=${encodeURIComponent(url)}`
+                          );
+                        }
                       }}
                       style={{
                         backgroundColor: "black",
